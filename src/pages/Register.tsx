@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useAuth } from "../contexts/AuthContext";
 import { useNavigate } from "react-router-dom";
 
+
 export function Register() {
   const { register } = useAuth();
   const [name, setName] = useState("");
@@ -13,14 +14,20 @@ export function Register() {
   async function handleRegister() {
     try {
       await register(name, email, password);
-      navigate("/");
-    } catch (err) {
-      setError("E-mail ou senha inválidos.");
+      navigate("/login");
+    } catch (err: any) {
+      setError("Preenche corretamente os campos.");
     }
   }
   return (
     <div>
       <h1>VN Style</h1>
+      <input
+        type="name"
+        placeholder="Informe Seu Nome:"
+        value={name}
+        onChange={(e) => setName(e.target.value)}
+      />
       <input
         type="email"
         placeholder="user@exemplo.com"
@@ -33,7 +40,8 @@ export function Register() {
         value={password}
         onChange={(e) => setPassword(e.target.value)}
       />
-      <button onClick={handleRegister}>Entrar</button>
+      <button onClick={handleRegister}>Cadastrar-se</button>
+
       {error && <p>{error}</p>}
     </div>
   );

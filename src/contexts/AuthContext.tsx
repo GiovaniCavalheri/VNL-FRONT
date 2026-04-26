@@ -6,6 +6,7 @@ interface AuthContextType {
   login: (email: string, password: string) => Promise<void>;
   logout: () => void;
   isAuthenticated: boolean;
+  register: (name: string, email: string, password: string) => Promise<void>;
 }
 
 const AuthContext = createContext({} as AuthContextType);
@@ -22,12 +23,28 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setToken(token);
   }
 
-  
+  async function register(name: string, email: string, password: string) {
+  await api.post("/users", { name, email, password })
+}
+
 
   function logout() {
     localStorage.removeItem("token");
     setToken(null);
   }
+
+async function login(email: string, password: string) {
+  const response = await api.post("/auth/login", { email, password });
+  const { token } = response.data;
+  localStorage.setItem("token", token);
+
+  const payload = JSON.parse(atob(token.split(".")[1]));
+  localStorage.setItem("userId", payload.id);
+
+  setToken(token);
+}
+
+
 
   return (
     <AuthContext.Provider
@@ -35,6 +52,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         token,
         login,
         logout,
+        register,
         isAuthenticated: !!token,
       }}
     >

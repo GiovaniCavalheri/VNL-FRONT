@@ -1,0 +1,120 @@
+import { useEffect, useState } from "react";
+import { useParams, useNavigate } from "react-router-dom";
+import { api } from "../services/api";
+import type { Product } from "../types";
+import { useAuth } from "../contexts/AuthContext";
+
+export function ProductDetail() {
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const { isAuthenticated } = useAuth();
+  const [product, setProduct] = useState<Product | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [quantity, setQuantity] = useState(1);
+  const [message, setMessage] = useState("");
+
+  useEffect(() => {
+    async function fetchProduct() {
+      const response = await api.get(`/products/${id}`);
+      setProduct(response.data);
+      setLoading(false);
+    }
+    fetchProduct();
+  }, [id]);
+
+  async function handleAddToCart() {
+    if (!isAuthenticated) {
+      navigate("/login");
+      return;
+    }
+
+    try {
+      const userId = localStorage.getItem("userId");
+
+      // busca carrinho ativo ou cria um novo
+      let cartId = localStorage.getItem("cartId");
+
+      if (!cartId) {
+        const cartResponse = await api.post(`/users/${userId}/cart`, {});
+        cartId = cartResponse.data.id;
+        localStorage.setItem("cartId", cartId);
+      }
+
+      await api.post(`/cart/${cartId}/items`, {
+        productId: id,
+        quantity,
+      });
+
+      setMessage("Produto adicionado ao carrinho!");
+    } catch (err: any) {
+      setMessage(err.response?.data?.message || "Erro ao adicionar.");
+    }
+  }
+
+  if (loading) return <p className="text-center mt-10">Carregando...</p>;
+  if (!product)
+    return <p className="text-center mt-10">Produto não encontrado.</p>;
+
+  return (
+    <div className="container mx-auto px-4 py-8 max-w-4xl">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {product.imageUrl ? (
+          <img
+            src={product.imageUrl}
+            alt={product.name}
+            className="w-full rounded-lg object-cover"
+          />
+        ) : (
+          <div className="w-full h-80 bg-gray-200 rounded-lg flex items-center justify-center">
+            <span className="text-gray-400">Sem imagem</span>
+          </div>
+        )}
+
+        <div className="flex flex-col gap-4">
+          <h1 className="text-3xl font-bold">{product.name}</h1>
+          {product.description && (
+            <p className="text-gray-600">{product.description}</p>
+          )}
+          <p className="text-2xl font-bold">R$ {product.price.toFixed(2)}</p>
+          <p className="text-sm text-gray-500">
+            Estoque: {product.stock} unidades
+          </p>
+
+          <div className="flex items-center gap-3">
+            <button
+              onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+              className="bg-gray-200 px-3 py-1 rounded text-lg"
+            >
+              -
+            </button>
+            <span className="text-lg font-semibold">{quantity}</span>
+            <button
+              onClick={() => setQuantity((q) => Math.min(product.stock, q + 1))}
+              className="bg-gray-200 px-3 py-1 rounded text-lg"
+            >
+              +
+            </button>
+          </div>
+
+          <button
+            onClick={handleAddToCart}
+            className="bg-black text-white py-3 rounded-lg hover:bg-gray-800 transition-colors"
+          >
+            Adicionar ao Carrinho
+          </button>
+
+          {message && (
+            <p className="text-center text-sm text-green-600">{message}</p>
+          )}
+
+          <button
+            onClick={() => navigate("/")}
+            className="text-gray-500 underline text-sm"
+          >
+            Voltar para produtos
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
