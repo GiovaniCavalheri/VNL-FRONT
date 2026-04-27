@@ -1,21 +1,20 @@
 import { useState } from "react";
-import { useAuth } from "../contexts/AuthContext";
+import { useAuth } from "../hooks/useAuth";
 import { useNavigate } from "react-router-dom";
-
 
 export function Register() {
   const { register } = useAuth();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-    const [error, setError] = useState("");
+  const [error, setError] = useState("");
   const navigate = useNavigate();
 
   async function handleRegister() {
     try {
       await register(name, email, password);
       navigate("/login");
-    } catch (err: any) {
+    } catch {
       setError("Preenche corretamente os campos.");
     }
   }

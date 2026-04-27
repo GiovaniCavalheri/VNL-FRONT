@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { api } from "../services/api";
 import type { Product } from "../types";
-import { useAuth } from "../contexts/AuthContext";
+import { useAuth } from "../hooks/useAuth";
 
 export function ProductDetail() {
   const { id } = useParams();
@@ -31,13 +31,12 @@ export function ProductDetail() {
     try {
       const userId = localStorage.getItem("userId");
 
-      // busca carrinho ativo ou cria um novo
       let cartId = localStorage.getItem("cartId");
 
       if (!cartId) {
         const cartResponse = await api.post(`/users/${userId}/cart`, {});
         cartId = cartResponse.data.id;
-        localStorage.setItem("cartId", cartId);
+        localStorage.setItem("cartId", cartId ?? "");
       }
 
       await api.post(`/cart/${cartId}/items`, {
@@ -46,8 +45,9 @@ export function ProductDetail() {
       });
 
       setMessage("Produto adicionado ao carrinho!");
-    } catch (err: any) {
-      setMessage(err.response?.data?.message || "Erro ao adicionar.");
+    } catch (err) {
+      const error = err as { response?: { data?: { message?: string } } };
+      setMessage(error.response?.data?.message || "Erro ao adicionar.");
     }
   }
 

@@ -7,14 +7,18 @@ export function Home() {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    async function fetchProducts() {
+useEffect(() => {
+  async function fetchProducts() {
+    try {
       const response = await api.get("/products");
       setProducts(response.data);
       setLoading(false);
+    } catch {
+      setLoading(false);
     }
-    fetchProducts();
-  }, []);
+  }
+  fetchProducts();
+}, []);
 
   if (loading) return <p className="text-center mt-10">Carregando...</p>;
 
