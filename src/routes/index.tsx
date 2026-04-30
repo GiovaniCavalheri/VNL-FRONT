@@ -11,7 +11,7 @@ import { NewAddress } from "../pages/NewAddress";
 import { Orders } from "../pages/Orders";
 import { Admin } from "../pages/Admin";
 import { AdminRoute } from "../components/AdminRoute";
-import { AdminProducts } from "../pages/adminProducts";
+import { AdminProducts } from "../pages/AdminProducts";
 import Footer from "../components/Footer";
 
 export function AppRoutes() {
