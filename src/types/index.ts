@@ -44,3 +44,14 @@ export interface Order {
   whatsappLink: string
   createdAt: string
 }
+
+export interface CartItem {
+  id: string
+  productId: string
+  quantity: number
+  price: number
+  product?: {
+    name: string
+    imageUrl?: string
+  }
+}
