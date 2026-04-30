@@ -23,6 +23,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     localStorage.setItem("token", token);
     const payload = JSON.parse(atob(token.split(".")[1]));
     localStorage.setItem("userId", payload.id);
+    const userResponse = await api.get(`/users/${payload.id}`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    localStorage.setItem("userName", userResponse.data.name);
+
     setToken(token);
   }
 
@@ -33,6 +38,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   function logout() {
     localStorage.removeItem("token");
     localStorage.removeItem("userId");
+    localStorage.removeItem("userName");
     setToken(null);
   }
 

@@ -83,14 +83,24 @@ export function ProductDetail() {
           <div className="flex items-center gap-3">
             <button
               onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-              className="bg-gray-200 px-3 py-1 rounded text-lg"
+              className="px-3 py-1 rounded text-lg transition-opacity hover:opacity-70 cursor-pointer"
+              style={{
+                background: "rgba(201,169,110,0.2)",
+                color: "#c9a96e",
+                border: "1px solid rgba(201,169,110,0.4)",
+              }}
             >
               -
             </button>
             <span className="text-lg font-semibold">{quantity}</span>
             <button
               onClick={() => setQuantity((q) => Math.min(product.stock, q + 1))}
-              className="bg-gray-200 px-3 py-1 rounded text-lg"
+              className="px-3 py-1 rounded text-lg transition-opacity hover:opacity-70 cursor-pointer"
+              style={{
+                background: "rgba(201,169,110,0.2)",
+                color: "#c9a96e",
+                border: "1px solid rgba(201,169,110,0.4)",
+              }}
             >
               +
             </button>
@@ -98,7 +108,12 @@ export function ProductDetail() {
 
           <button
             onClick={handleAddToCart}
-            className="bg-black text-white py-3 rounded-lg hover:bg-gray-800 transition-colors"
+            className="w-full py-3 text-sm tracking-widest uppercase transition-all hover:opacity-80 cursor-pointer"
+            style={{
+              background: "linear-gradient(135deg, #c9a96e, #b8862a)",
+              color: "#0e1421",
+              letterSpacing: "0.4em",
+            }}
           >
             Adicionar ao Carrinho
           </button>
@@ -109,9 +124,10 @@ export function ProductDetail() {
 
           <button
             onClick={() => navigate("/")}
-            className="text-gray-500 underline text-sm"
+            className="text-xs tracking-widest uppercase transition-opacity hover:opacity-70 cursor-pointer"
+            style={{ color: "rgba(245,240,232,0.4)", letterSpacing: "0.15em" }}
           >
-            Voltar para produtos
+            ← Voltar para produtos
           </button>
         </div>
       </div>

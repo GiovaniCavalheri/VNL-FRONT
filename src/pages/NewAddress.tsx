@@ -103,16 +103,22 @@ export function NewAddress() {
         <button
           onClick={handleSubmit}
           disabled={loading}
-          className="bg-black text-white py-3 rounded-lg hover:bg-gray-800 transition-colors disabled:opacity-50"
+          className="w-full py-3 text-sm tracking-widest uppercase transition-all hover:opacity-80 disabled:opacity-50 cursor-pointer"
+          style={{
+            background: "linear-gradient(135deg, #c9a96e, #b8862a)",
+            color: "#0e1421",
+            letterSpacing: "0.2em",
+          }}
         >
           {loading ? "Salvando..." : "Salvar Endereço"}
         </button>
 
         <button
           onClick={() => navigate("/checkout")}
-          className="text-gray-500 underline text-sm text-center"
+          className="text-xs tracking-widest uppercase transition-opacity hover:opacity-70 cursor-pointer"
+          style={{ color: "rgba(245,240,232,0.4)", letterSpacing: "0.15em" }}
         >
-          Voltar
+          ← Voltar
         </button>
       </div>
     </div>

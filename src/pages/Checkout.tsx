@@ -106,11 +106,18 @@ export function Checkout() {
           {addresses.map((address) => (
             <label
               key={address.id}
-              className={`border rounded-lg p-4 cursor-pointer transition-colors ${
-                selectedAddress === address.id
-                  ? "border-black bg-gray-50"
-                  : "border-gray-200"
-              }`}
+              className="p-4 cursor-pointer transition-all"
+              style={{
+                border:
+                  selectedAddress === address.id
+                    ? "1px solid #c9a96e"
+                    : "1px solid rgba(201,169,110,0.2)",
+                background:
+                  selectedAddress === address.id
+                    ? "rgba(201,169,110,0.1)"
+                    : "rgba(14,20,33,0.5)",
+                color: "#f5f0e8",
+              }}
             >
               <input
                 type="radio"
@@ -119,11 +126,18 @@ export function Checkout() {
                 checked={selectedAddress === address.id}
                 onChange={() => setSelectedAddress(address.id)}
                 className="mr-2"
+                style={{ accentColor: "#c9a96e" }}
               />
               {address.street}, {address.city} - {address.state},{" "}
               {address.zipCode}
               {address.isPrimary && (
-                <span className="ml-2 text-xs bg-black text-white px-2 py-0.5 rounded">
+                <span
+                  className="ml-2 text-xs px-2 py-0.5"
+                  style={{
+                    background: "linear-gradient(135deg, #51442b, #d99820)",
+                    color: "#0e1421",
+                  }}
+                >
                   Principal
                 </span>
               )}
@@ -137,7 +151,12 @@ export function Checkout() {
       {addresses.length > 0 && (
         <button
           onClick={handleFinishOrder}
-          className="w-full bg-black text-white py-3 rounded-lg hover:bg-gray-800 transition-colors"
+          className="w-full py-3 text-sm tracking-widest uppercase transition-all hover:opacity-80 cursor-pointer"
+          style={{
+            background: "linear-gradient(135deg, #51442b, #d99820)",
+            color: "#0e1421",
+            letterSpacing: "0.2em",
+          }}
         >
           Finalizar Pedido
         </button>
@@ -145,9 +164,10 @@ export function Checkout() {
 
       <button
         onClick={() => navigate("/cart")}
-        className="block mx-auto mt-4 text-gray-500 underline text-sm"
+        className="block mx-auto mt-4 text-xs tracking-widest uppercase transition-opacity hover:opacity-70 cursor-pointer"
+        style={{ color: "rgba(245,240,232,0.4)", letterSpacing: "0.15em" }}
       >
-        Voltar para o carrinho
+        ← Voltar para o carrinho
       </button>
     </div>
   );

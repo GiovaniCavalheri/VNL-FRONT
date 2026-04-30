@@ -8,6 +8,11 @@ import { ProductDetail } from "../pages/ProductDetail";
 import { Cart } from "../pages/Cart";
 import { Checkout } from "../pages/Checkout";
 import { NewAddress } from "../pages/NewAddress";
+import { Orders } from "../pages/Orders";
+import { Admin } from "../pages/Admin";
+import { AdminRoute } from "../components/AdminRoute";
+import { AdminProducts } from "../pages/adminProducts";
+import Footer from "../components/Footer";
 
 export function AppRoutes() {
   return (
@@ -22,7 +27,18 @@ export function AppRoutes() {
           <Route path="/products/:id" element={<ProductDetail />} />
           <Route path="/checkout" element={<Checkout />} />
           <Route path="/addresses/new" element={<NewAddress />} />
+          <Route path="/orders" element={<Orders />} />
+          <Route
+            path="/admin"
+            element={
+              <AdminRoute>
+                <Admin />
+                <AdminProducts />
+              </AdminRoute>
+            }
+          />
         </Routes>
+        <Footer />
       </AuthProvider>
     </BrowserRouter>
   );
